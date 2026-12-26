@@ -1,0 +1,13 @@
+Question,Metric,Answer,Calculation / query logic
+1,Delivered orders after cleaning (all 16 weeks),"316,981",COUNT of unique order_id where status = DELIVERED after removing test rows and duplicate order IDs.
+2,Net GMV by city since launch (ranked),"1 Bengaluru ₹32,123,771.74; 2 Mumbai ₹29,164,027.49; 3 Gurugram ₹17,017,372.66; 4 Hyderabad ₹16,815,852.52","SUM(delivered GMV) minus SUM(linked refunded GMV), grouped by standardized city."
+3,Night orders share since launch,"16.89% (29,343 / 173,726)",Night delivered orders (00:00–03:59 IST) divided by all delivered orders since 28-Sep-2026.
+4,Average GMV / AOV since launch,Night ₹475.08; Day ₹575.30,AVG(GMV) by Night/Day among delivered orders since launch.
+5,On-time delivery since launch,Night 80.31%; Day 66.58%,"Percentage where delivered_minutes <= promised_minutes, by Night/Day."
+6,Contribution margin per order since launch,Night -₹21.52; Day +₹97.17,"(22% × (GMV − discount) + delivery fee − rider cost − packaging − night store cost) / orders; night store costs include 16 enabled stores × 56 nights, including zero-order store-nights."
+7,City with most negative night contribution margin per order,Hyderabad: -₹52.14 per night order,"City-level night contribution after rider, packaging and all night-enabled store-night costs, divided by that city’s night orders."
+8,Night repeat rate,"85.72% (7,687 / 8,968 customers)",Customers with 2+ night delivered orders divided by customers with at least 1 night delivered order since launch.
+9,Refunded GMV as % of GMV,Night 2.72%; Day 1.81%,"Linked refunded GMV absolute value divided by delivered GMV, by original order’s Night/Day period."
+10,Duplicate order rows removed,"3,702 raw duplicate rows (3,685 after excluding test rows)",Duplicate transaction rows identified by repeated order_id; all duplicate IDs have matching transaction attributes.
+11,Raw rows with UTC timestamps,"102,224",Rows from legacy_pos with UTC-stamped timestamps (Z suffix).
+12,Night orders per assigned user; % lift,"Free delivery: 0.7467 (15,754 / 21,098); Control: 0.6501 (13,589 / 20,902); Lift: +14.85%",Mean night delivered orders per assigned customer since launch; lift = (free_delivery mean / control mean − 1) × 100.
